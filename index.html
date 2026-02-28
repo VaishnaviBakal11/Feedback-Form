@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard | INBO App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="brand-section">
+                <div class="logo-box">IN</div>
+                <h1 class="brand-name">INBO Inquiries Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" onclick="window.location.href='inboForm.html'">+ New Inquiry</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Inquiries</span>
+                <div class="stat-value" id="stat-total">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending</span>
+                <div class="stat-value" id="stat-pending">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Contacted</span>
+                <div class="stat-value" id="stat-contacted">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Scheduled</span>
+                <div class="stat-value" id="stat-scheduled">0</div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search by name, email, or business..." oninput="renderDashboard()">
+            </div>
+            <select id="filterService" class="filter-select" onchange="renderDashboard()">
+                <option value="">All Services</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Vision-based Counter">Vision-based Counter</option>
+                <option value="ERP Suite">ERP Suite</option>
+                <option value="WIMS">WIMS</option>
+                <option value="Accounting">Accounting</option>
+            </select>
+            <select id="filterStatus" class="filter-select" onchange="renderDashboard()">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="contacted">Contacted</option>
+                <option value="appointment">Appointment</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="inquiryTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Business</th>
+                        <th>Service Interest</th>
+                        <th>Industry</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows will be injected by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Inquiry Details Modal -->
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content detail-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Inquiry Details</h2>
+                <span class="close-modal" onclick="closeModal('detailModal')">&times;</span>
+            </div>
+            <div id="detailBody">
+                <!-- Details injected here -->
+            </div>
+            <div class="modal-actions mt-4" style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button class="action-btn" onclick="openComposer('notification')">Send Notification</button>
+                <button class="action-btn" onclick="openComposer('appointment')">Schedule Appointment</button>
+                <button class="action-btn" onclick="openComposer('email')">Draft Email</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Composer Modal (Generic for Notification/Email/Appointment) -->
+    <div id="composerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="composerTitle">Compose Action</h2>
+                <span class="close-modal" onclick="closeModal('composerModal')">&times;</span>
+            </div>
+            <div id="composerBody">
+                <!-- Form injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

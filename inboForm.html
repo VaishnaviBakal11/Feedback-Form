@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Service | INBO App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* --- NEW LAYOUT STYLES --- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F4F6FB;
+      --white: #ffffff;
+      --accent: #1A6EF5;
+      --accent-dark: #1358D0;
+      --text: #0F1727;
+      --muted: #6B7A99;
+      --border: #E2E8F4;
+      --error: #E53E3E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .main-split-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1100px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Left Side: Animation & Character */
+    .visual-side {
+      background: linear-gradient(135deg, #1A6EF5 0%, #0a46a8 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .character-img {
+      width: 100%;
+      max-width: 450px;
+      /* Slightly increased for anime detail */
+      height: auto;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .visual-text h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 30px;
+      line-height: 1.2;
+    }
+
+    .visual-text p {
+      font-size: 16px;
+      opacity: 0.8;
+      margin-top: 15px;
+      font-weight: 400;
+    }
+
+    /* Right Side: Original Form Wrapper */
+    .form-side {
+      padding: 40px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* --- YOUR ORIGINAL CODE STYLES (UNTOUCHED) --- */
+    .container {
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 0px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .row .field {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #FAFBFF;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    input::placeholder {
+      color: #B0BAD3;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26, 110, 245, 0.09);
+    }
+
+    .field.has-error input {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.07);
+    }
+
+    .field-error {
+      font-size: 11px;
+      color: var(--error);
+      font-weight: 500;
+      display: none;
+    }
+
+    .field.has-error .field-error {
+      display: block;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 100px;
+      border: 1.5px solid #BDD0FD;
+      background: #EEF4FF;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: #dfeaff;
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(26, 110, 245, 0.25);
+    }
+
+    .chips-error {
+      font-size: 11px;
+      color: var(--error);
+      font-weight: 500;
+      display: none;
+      margin-top: 4px;
+    }
+
+    .chips-error.show {
+      display: block;
+    }
+
+    .other-wrap {
+      display: none;
+      margin-top: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .other-wrap.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .other-wrap input {
+      border-style: dashed;
+      border-color: var(--accent);
+      background: #f5f8ff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 26px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.15s;
+      box-shadow: 0 4px 18px rgba(26, 110, 245, 0.28);
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(11, 138, 94, 0.1);
+      border: 2px solid rgba(11, 138, 94, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+      animation: pop 0.45s ease both;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .success p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .main-split-container {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-side {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main-split-container">
+
+    <div class="visual-side">
+      <img src="image anime.png" alt="Feedback Animation" class="character-img">
+      <div class="visual-text">
+        <h2>Transforming Voices into Action</h2>
+        <p>Capture real-time insights and improve your service quality with INBO's intelligent feedback suite.</p>
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="container">
+        <div class="topbar">
+          <div class="logo-box">IN</div>
+          <span class="brand">INBO App</span>
+        </div>
+
+        <div class="card">
+          <div id="formBody">
+            <div class="card-title">Request a Service</div>
+            <div class="card-sub">Fill in your details and we'll get back to you shortly.</div>
+
+            <div class="row">
+              <div class="field" id="f-firstname">
+                <label>First Name <span class="req">*</span></label>
+                <input type="text" id="firstname" placeholder="First name">
+                <span class="field-error">Required</span>
+              </div>
+              <div class="field" id="f-lastname">
+                <label>Last Name <span class="req">*</span></label>
+                <input type="text" id="lastname" placeholder="Last name">
+                <span class="field-error">Required</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field" id="f-phone">
+              <label>Phone <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="+91 00000 00000">
+              <span class="field-error">Required</span>
+            </div>
+
+            <div class="field" id="f-business">
+              <label>Business Name <span class="req">*</span></label>
+              <input type="text" id="business" placeholder="Your company or business name">
+              <span class="field-error">Required</span>
+            </div>
+
+            <div class="field" id="f-designation">
+              <label>Designation <span class="req">*</span></label>
+              <input type="text" id="designation" placeholder="e.g. CEO, Manager, Director">
+              <span class="field-error">Required</span>
+            </div>
+
+            <div class="field" id="f-email">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="you@company.com">
+              <span class="field-error">Enter a valid email</span>
+            </div>
+
+            <div class="field">
+              <label>Website</label>
+              <input type="url" id="website" placeholder="https://yourwebsite.com">
+            </div>
+
+            <div class="field" id="f-industry">
+              <label>Business Industry <span class="req">*</span></label>
+              <input type="text" id="industry" placeholder="e.g. Manufacturing, Retail, Healthcare">
+              <span class="field-error">Required</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>Service you're interested in <span class="req">*</span></label>
+              <div class="chips">
+                <div class="chip" onclick="toggleChip(this)">Feedback</div>
+                <div class="chip" onclick="toggleChip(this)">Feedback & NPS – INBO Feedback</div>
+                <div class="chip" onclick="toggleChip(this)">Vision-based Counter</div>
+                <div class="chip" onclick="toggleChip(this)">Intelligent Feedback App</div>
+                <div class="chip" onclick="toggleChip(this)">ERP Suite – Biomass Plant</div>
+                <div class="chip" onclick="toggleChip(this)">Smart Space Optimization</div>
+                <div class="chip" onclick="toggleChip(this)">WIMS</div>
+                <div class="chip" onclick="toggleChip(this)">AI Bag Counting</div>
+                <div class="chip" onclick="toggleChip(this)">Inventory</div>
+                <div class="chip" onclick="toggleChip(this)">INBO Inventory Vision Counting – Bags, Pallets & Cases
+                </div>
+                <div class="chip" onclick="toggleChip(this)">Industry Suite – Power & Biomass</div>
+                <div class="chip" onclick="toggleChip(this)">Intelligent Accounting</div>
+                <div class="chip" id="chip-other" onclick="toggleChip(this)">Other</div>
+              </div>
+
+              <div class="other-wrap" id="other-wrap">
+                <input type="text" id="other-service" placeholder="Please describe the service you need...">
+              </div>
+
+              <span class="chips-error" id="chips-error">Please select at least one service</span>
+            </div>
+
+            <button class="submit-btn" onclick="submitForm()">Submit</button>
+          </div>
+
+          <div class="success" id="successMsg">
+            <div class="success-icon">✓</div>
+            <h3>Request Submitted!</h3>
+            <p>Thank you! Our team will review your request and reach out to you soon.</p>
+            <button class="submit-btn"
+              style="margin-top: 20px; background: white; color: var(--accent); border: 2px solid var(--accent); box-shadow: none;"
+              onclick="window.location.href='index.html'">View Inquiry Dashboard</button>
+          </div>
+        </div>
+
+        <p class="footer-note">Do not submit confidential information such as credit card details, ATM PINs, OTPs, or
+          account passwords.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleChip(el) {
+      el.classList.toggle('selected');
+      document.getElementById('chips-error').classList.remove('show');
+      if (el.id === 'chip-other') {
+        const wrap = document.getElementById('other-wrap');
+        if (el.classList.contains('selected')) {
+          wrap.classList.add('show');
+          document.getElementById('other-service').focus();
+        } else {
+          wrap.classList.remove('show');
+          document.getElementById('other-service').value = '';
+        }
+      }
+    }
+
+    function requireField(id, isEmail) {
+      const input = document.getElementById(id);
+      const field = document.getElementById('f-' + id);
+      if (!field || !input) return true;
+      let invalid = !input.value.trim();
+      if (!invalid && isEmail) invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+      field.classList.toggle('has-error', invalid);
+      return !invalid;
+    }
+
+    function submitForm() {
+      let ok = true;
+      ok = requireField('firstname') & ok;
+      ok = requireField('lastname') & ok;
+      ok = requireField('phone') & ok;
+      ok = requireField('business') & ok;
+      ok = requireField('designation') & ok;
+      ok = requireField('email', true) & ok;
+      ok = requireField('industry') & ok;
+
+      const selected = document.querySelectorAll('.chip.selected').length > 0;
+      if (!selected) { document.getElementById('chips-error').classList.add('show'); ok = false; }
+
+      const otherChip = document.getElementById('chip-other');
+      if (otherChip.classList.contains('selected')) {
+        const otherVal = document.getElementById('other-service').value.trim();
+        const otherInput = document.getElementById('other-service');
+        if (!otherVal) {
+          otherInput.style.borderColor = 'var(--error)';
+          otherInput.style.boxShadow = '0 0 0 3px rgba(229,62,62,0.07)';
+          otherInput.placeholder = 'Please describe your service';
+          ok = false;
+        }
+      }
+
+      if (!ok) return;
+
+      // Save to localStorage for Dashboard integration
+      const inquiryData = {
+        id: Date.now(),
+        firstName: document.getElementById('firstname').value.trim(),
+        lastName: document.getElementById('lastname').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        businessName: document.getElementById('business').value.trim(),
+        designation: document.getElementById('designation').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        website: document.getElementById('website').value.trim(),
+        industry: document.getElementById('industry').value.trim(),
+        services: Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent),
+        otherService: document.getElementById('other-service').value.trim(),
+        date: new Date().toISOString(),
+        status: 'pending'
+      };
+
+      const inquiries = JSON.parse(localStorage.getItem('inbo_inquiries') || '[]');
+      inquiries.push(inquiryData);
+      localStorage.setItem('inbo_inquiries', JSON.stringify(inquiries));
+
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+
+    document.querySelectorAll('input').forEach(el => {
+      el.addEventListener('input', () => {
+        const field = el.closest('.field');
+        if (field) field.classList.remove('has-error');
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      });
+    });
+  </script>
+</body>
+
+</html>
